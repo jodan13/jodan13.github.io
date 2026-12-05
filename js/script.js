@@ -1,14 +1,19 @@
 "use strict";
 
-const anchors = document.querySelectorAll('a[href*="#"]');
+const anchors = document.querySelectorAll('a[href^="#"]');
 
-for (let anchor of anchors) {
+for (const anchor of anchors) {
   anchor.addEventListener("click", function(e) {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+
+    const fragment = anchor.getAttribute("href");
+    if (!fragment || fragment.length < 2) return;
+
+    const target = document.getElementById(fragment.slice(1));
+    if (!target) return;
+
     e.preventDefault();
-
-    const blockID = anchor.getAttribute("href").substr(1);
-
-    document.getElementById(blockID).scrollIntoView({
+    target.scrollIntoView({
       behavior: "smooth",
       block: "start"
     });

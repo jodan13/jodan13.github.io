@@ -9,6 +9,7 @@
 
     &__portrait {
         position: relative;
+        isolation: isolate;
         overflow: hidden;
         border-radius: 22px;
         background: #132038;
@@ -17,14 +18,29 @@
             display: block;
             width: 100%;
             height: auto;
-            filter: grayscale(1) contrast(1.04);
         }
 
-        &::after {
+        &::before, &::after {
             position: absolute;
             inset: 0;
             content: '';
-            background: linear-gradient(145deg, #74deff30, #122b550d 53%, #5b52a834);
+            pointer-events: none;
+        }
+
+        // Keep the face and hand warm while tinting the light on the glass.
+        @supports (mask-composite: intersect) {
+            &::before {
+                background: linear-gradient(128deg, #78cde3 10%, #6693cc 57%, #a38ddf);
+                mix-blend-mode: color;
+                mask-image: radial-gradient(ellipse 22% 31% at 46% 29%, #0001 50%, #0005 71%, #000),
+                            radial-gradient(ellipse 13% 17% at 42% 44%, #0002 55%, #000),
+                            radial-gradient(ellipse 14% 15% at 54% 52%, #0002 48%, #000);
+                mask-composite: intersect;
+            }
+        }
+
+        &::after {
+            background: linear-gradient(145deg, #74deff15, #122b5509 53%, #5b52a82a);
             box-shadow: inset 0 0 0 1px #c8f1ff33;
             border-radius: inherit;
         }
@@ -61,8 +77,6 @@
 
         &__portrait {
             max-width: 490px;
-            aspect-ratio: 1.22;
-            img { height: 100%; object-fit: cover; object-position: center 30%; }
         }
     }
 }

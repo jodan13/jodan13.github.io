@@ -14,7 +14,7 @@ for (const anchor of anchors) {
 
     e.preventDefault();
     target.scrollIntoView({
-      behavior: "smooth",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start"
     });
   });
@@ -24,31 +24,20 @@ window.addEventListener("DOMContentLoaded", () => {
     menuItem = document.querySelectorAll(".menu_item"),
     hamburger = document.querySelector(".hamburger");
 
-  hamburger.addEventListener("click", () => {
-    hamburger.classList.toggle("hamburger_active");
-    menu.classList.toggle("menu_active");
-  });
-
-  function addListenerMulti(element, eventNames, listener) {
-    let events = eventNames.split(" ");
-    for (let i = 0, iLen = events.length; i < iLen; i++) {
-      element.addEventListener(events[i], listener, false);
-    }
+  function setMenu(open) {
+    hamburger.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("menu_active", open);
   }
 
-  addListenerMulti(window, "scroll touchmove", function() {
-    if (hamburger.classList.contains("hamburger_active")) {
-      hamburger.classList.remove("hamburger_active");
+  hamburger.addEventListener("click", () => setMenu(!menu.classList.contains("menu_active")));
+  menuItem.forEach(item => item.addEventListener("click", () => setMenu(false)));
+  window.addEventListener("scroll", () => {
+    if (menu.classList.contains("menu_active")) setMenu(false);
+  }, { passive: true });
+  window.addEventListener("keydown", event => {
+    if (event.key === "Escape" && menu.classList.contains("menu_active")) {
+      setMenu(false);
+      hamburger.focus();
     }
-    if (menu.classList.contains("menu_active")) {
-      menu.classList.remove("menu_active");
-    }
-  });
-
-  menuItem.forEach(item => {
-    item.addEventListener("click", () => {
-      hamburger.classList.toggle("hamburger_active");
-      menu.classList.toggle("menu_active");
-    });
   });
 });

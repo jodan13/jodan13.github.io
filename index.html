@@ -5,225 +5,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Evgeny Danilchenko | Senior Software Engineer</title>
-    <meta name="description" content="Evgeny Danilchenko builds React and TypeScript applications, dashboards, and business automation. Explore selected work and software development services.">
-    <link rel="stylesheet" href="css/style.min.css?v=waves">
+    <title>Evgeny Danilchenko | Applied AI Engineer</title>
+    <meta name="description" content="Evgeny Danilchenko builds tools for AI agents, model routing, and business automation. Explore his expertise and experience, or get in touch.">
+    <link rel="stylesheet" href="css/style.min.css?v=profile">
 </head>
 
 <body>
 
-    <section class="hero" id="hero">
+<main>
+    <section class="hero" id="hero" aria-labelledby="hero-title">
         <div class="container">
             <header class="header">
-
                 <a href="#hero" class="header__logo">Jodan<span>.</span></a>
-                <nav>
-
-
-                    <ul class="menu" id="menu">
-                        <li class="menu_item"><a href="#hero" class="menu_link">Home</a></li>
-                        <li class="menu_item"><a href="#about" class="menu_link">About</a></li>
-                        <li class="menu_item"><a href="#skills" class="menu_link">Skills</a></li>
-                        <li class="menu_item"><a href="#portfolio" class="menu_link">Portfolio</a></li>
-                        <li class="menu_item"><a href="#contact" class="menu_link">Contact</a></li>
-                    </ul>
-
+                <nav aria-label="Main">
                     <button class="hamburger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu">
-                        <span></span>
-                        <span></span>
-                        <span></span>
+                        <span></span><span></span><span></span>
                     </button>
+                    <ul class="menu" id="menu">
+                        <li class="menu_item"><a href="#skills">Expertise</a></li>
+                        <li class="menu_item"><a href="#about">Experience</a></li>
+                        <li class="menu_item"><a href="#contact">Contact</a></li>
+                    </ul>
                 </nav>
-
-
             </header>
             <div class="hero__wrapper">
                 <div class="hero__intro">
-                    <h1 class="hero__header"><span>Hi, it’s</span> Evgeny<br>Danilchenko</h1>
-                    <h2 class="hero__subheader">Senior Software Engineer <span>(React, TypeScript)</span></h2>
-                    <p>I build with AI agents, while owning the review, testing, and delivery.</p>
+                    <div class="hero__name">Evgeny Danilchenko</div>
+                    <h1 class="hero__header" id="hero-title">Applied AI<br>Engineer<span aria-hidden="true">.</span></h1>
+                    <p>I build tools that route tasks to AI&nbsp;models, control what agents can access, and test their answers.</p>
                     <div class="hero__link">
-                        <a href="#portfolio">Latest works
+                        <a href="#skills">What I do
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
                         </a>
-                        <a href="https://веб-разработчик.рус/">Software development services
+                        <a href="#contact">Get in touch
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
                         </a>
                     </div>
                 </div>
-                <div class="panels" aria-hidden="true">
-                    <div class="panel panel--react">
-                        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
-                            <circle cx="50" cy="50" r="7" fill="currentColor"/>
-                            <ellipse cx="50" cy="50" rx="46" ry="17"/>
-                            <ellipse cx="50" cy="50" rx="46" ry="17" transform="rotate(60 50 50)"/>
-                            <ellipse cx="50" cy="50" rx="46" ry="17" transform="rotate(120 50 50)"/>
-                        </svg>
-                    </div>
-                    <div class="panel panel--ts">
-                        <svg viewBox="0 0 100 100" fill="currentColor">
-                            <path fill-rule="evenodd" d="M10 10h80v80H10zM25 44v7h11v30h8V51h11v-7zm55 3c-4-3-8-4-12-4-7 0-12 4-12 11 0 12 18 11 18 17 0 5-10 5-17 0v8c10 5 25 3 25-9 0-12-18-11-18-17 0-4 9-4 16 1z"/>
-                        </svg>
-                    </div>
-                    <div class="panel panel--code">
-                        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M28 32 8 50l20 18m44-36 20 18-20 18M59 21 41 79"/>
-                        </svg>
-                    </div>
+                <div class="hero__stage" aria-hidden="true">
+                    <img class="hero__poster" src="img/ai-glass.webp" alt="" width="1720" height="1238" fetchpriority="high">
+                    <canvas class="hero__waves" hidden></canvas>
                 </div>
             </div>
         </div>
-        <canvas class="hero__waves" aria-hidden="true"></canvas>
         <button type="button" class="hero__motion" aria-label="Pause animation" hidden>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                 <path d="M4 2h3v12H4zm5 0h3v12H9z"/>
             </svg>
         </button>
     </section>
-    <section class="about" id="about">
+
+    <section class="expertise" id="skills" aria-labelledby="skills-title">
         <div class="container">
-            <h2 class="title">
-                About
-            </h2>
-            <div class="about__descr">
-                I’ve worked in commercial projects since 2020, building web apps and dashboards and creating automation for practical workflows.
+            <h2 id="skills-title">Expertise<span>.</span></h2>
+            <div class="expertise__areas">
+                <div>
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <circle cx="7" cy="24" r="4"/><circle cx="40" cy="9" r="4"/><circle cx="40" cy="39" r="4"/>
+                        <path d="M11 24h4c12 0 10-15 19-15h2M15 24c12 0 10 15 19 15h2"/>
+                    </svg>
+                    <h3>Model routing</h3>
+                    <p>I match tasks to AI models, set usage limits and track requests so a timeout doesn’t trigger the same work twice.</p>
+                </div>
+                <div>
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <rect x="8" y="19" width="32" height="24" rx="5"/>
+                        <path d="M14 19v-5a10 10 0 0 1 20 0v5M24 32v3"/><circle cx="24" cy="29" r="2.5"/>
+                    </svg>
+                    <h3>Agent integrations</h3>
+                    <p>I connect agents to business software through APIs and MCP, with limits on what they can read or change.</p>
+                </div>
+                <div>
+                    <svg viewBox="0 0 48 48" aria-hidden="true">
+                        <path d="M43 21a19 19 0 1 1-9-13M15 23l8 8L44 9"/>
+                    </svg>
+                    <h3>AI evaluation</h3>
+                    <p>I test agents on repeatable tasks and inspect the steps behind their answers. A correct answer can hide a flawed calculation.</p>
+                </div>
             </div>
         </div>
     </section>
-    <section class="skills" id="skills">
-        <div class="container">
-            <h2 class="title">Skills</h2>
-            <div class="skills__wrapper">
-                <img src="img/profile-picture.jpg" alt="profile-picture">
-                <div class="skills__profile">
-                    <table class="skills__table">
-                        <tr>
-                            <td>Profile</td>
-                            <td class='skills__td-2'>Front-end Developer, UI Engineer </td>
-                        </tr>
-                        <tr>
-                            <td>Front-end Dev <br><br>Tools</td>
-                            <td>
-                                <div class="skills__level-bar">
-                                    <div class="skills__level-bar-inner front-end-innet"></div>
-                                </div>
-                                <br>HTML5, CSS3, JS, Bootstrap, React
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>UI Development <br><br>Tools</td>
-                            <td>
-                                <div class="skills__level-bar">
-                                    <div class="skills__level-bar-inner ui-dev-innet"></div>
-                                </div>
-                                <br>Adobe PS, AI, XD, Figma, InVision
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>Back-end Dev<br><br>Tools</td>
-                            <td>
-                                <div class="skills__level-bar">
-                                    <div class="skills__level-bar-inner beck-end-innet"></div>
-                                </div>
-                                <br>Node js, mongoDB, PostgreSQL
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-            </div>
 
+    <section class="about" id="about" aria-labelledby="about-title">
+        <div class="container">
+            <div class="about__portrait">
+                <img src="img/profile-picture.jpg" alt="Evgeny Danilchenko" width="1000" height="1000" loading="lazy">
+            </div>
+            <div class="about__copy">
+                <h2 id="about-title">Experience<span>.</span></h2>
+                <p>I’ve been building software for businesses since 2020. I started with dashboards and internal tools in React and TypeScript.</p>
+                <p>Today I work across the stack, from the APIs an agent calls to the interface where people review its work and decide what happens next.</p>
+                <ul class="about__stack" aria-label="Technologies">
+                    <li>TypeScript</li>
+                    <li>React</li>
+                    <li>Node.js</li>
+                    <li>Python</li>
+                    <li>PostgreSQL</li>
+                    <li>Yandex Cloud</li>
+                </ul>
+            </div>
         </div>
     </section>
-    <section class="portfolio" id="portfolio">
-        <div class="container">
-            <h2 class="title">
-                Portfolio
-            </h2>
-            <div class="portfolio__wrapper simple-slider simple-slider-first">
+</main>
 
-                <div class="slider-wrapper">
-                    <div class="portfolio__item slider-slide">
-                        <div class="portfolio__slideText">
-                            <h3>UI Development</h3>
-                            <p>The interface will use a combination
-                                of technologies such as
-                                HTML, CSS, php, Javascript.
-                                <br>
-                                <a href="https://hoegermailbox.com/">https://hoegermailbox.com/ </a> </p>
-                        </div>
-                        <img src="img/slide1.jpg" alt="Первый слайд">
-
-                    </div>
-
-                    <div class="portfolio__item slider-slide">
-                        <div class="portfolio__slideText">
-                            <h3>UI Development</h3>
-                            <p>2 The interface will use a combination
-                                of technologies such as
-                                HTML, CSS, php, Javascript. br
-                                <br>
-                                <a href="http://quiz.millenium-design.ru/">http://quiz.millenium-design.ru/</a>
-                            </p>
-                        </div>
-                        <img src="img/slide2.jpg" alt="Второй слайд">
-
-                    </div>
-
-                    <div class="portfolio__item slider-slide">
-                        <div class="portfolio__slideText">
-                            <h3>UI Development</h3>
-                            <p>3 The interface will use a combination
-                                of technologies such as
-                                HTML, CSS, php, Javascript.
-                                <br>
-                                <a href="http://balance.skersto.ru/">http://balance.skersto.ru/</a></p>
-                        </div>
-                        <img src="img/slide3.jpg" alt="Третий слайд">
-                    </div>
-                </div>
-
-                <!-- Buttons (Not required) -->
-                <div class="slider-btn slider-btn-prev"></div>
-                <div class="slider-btn slider-btn-next"></div>
-            </div>
-        </div>
-        </div>
-    </section>
-    <footer class="contact" id="contact">
-        <div class="container">
-            <h2 class="title">
-                Get in Touch
-            </h2>
-            <div class="contact__wrapper">
-                <div class="portfolio-link">
-                    <a href="https://dribbble.com/jodan13">Dribbble</a>
-                    <!-- <a href="">Behance</a> -->
-                    <!-- <a href="">CodePen</a> -->
-                    <a href="https://github.com/jodan13">GitHub</a>
-                    <!-- <a href="">Medium</a> -->
-                </div>
-                <div class="social-network">
-                    <a href="https://www.linkedin.com/in/Danilchneko">LinkedIn</a>
-                    <a href="https://www.facebook.com/clickmaprnd">Facebook</a>
-                    <!-- <a href="">Instagram</a> -->
-                    <a href="https://vk.com/id24279841">vk</a>
-                </div>
-                <div class="email-phone">
-                    <a href="mailto:daniljchenko@gmail.com">daniljchenko@gmail.com</a>
-                    <a href="tel:+79885888928">+ 7 988 5888 928</a> </div>
-            </div>
-            <a href="#hero" class="pageup">
-                <img src="icons/up.svg" alt="up">
+<footer class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="container">
+        <div class="contact__intro">
+            <svg class="contact__stream" viewBox="0 0 840 290" aria-hidden="true">
+                <defs>
+                    <linearGradient id="spectrum" x1="0" x2="1" y1="0" y2="0">
+                        <stop stop-color="#6cecff" stop-opacity="0"/>
+                        <stop offset=".38" stop-color="#6cecff" stop-opacity=".77"/>
+                        <stop offset=".65" stop-color="#869fff"/>
+                        <stop offset="1" stop-color="#da8bff"/>
+                    </linearGradient>
+                    <g id="strands">
+                        <path d="M0 184C172 253 209 15 405 118S601 276 840 34"/>
+                        <path d="M0 176C181 263 225 12 410 128S620 242 840 46"/>
+                        <path d="M0 166C191 273 241 10 415 138S640 209 840 58"/>
+                        <path d="M0 155C199 283 257 6 420 148S660 176 840 70"/>
+                    </g>
+                    <g id="ribbon">
+                        <use href="#strands" opacity=".82"/>
+                        <use href="#strands" transform="translate(0 6)" opacity=".59"/>
+                        <use href="#strands" transform="translate(0 12)" opacity=".39"/>
+                        <use href="#strands" transform="translate(0 18)" opacity=".22"/>
+                        <use href="#strands" transform="translate(0 24)" opacity=".11"/>
+                    </g>
+                </defs>
+                <use href="#ribbon"/>
+                <use href="#ribbon" transform="translate(0 292) scale(1 -1)" opacity=".48"/>
+            </svg>
+            <h2 id="contact-title">Let’s talk<span>.</span></h2>
+            <p>Tell me about the role you’re hiring for or the workflow you want to automate.</p>
+            <a class="contact__email" href="mailto:daniljchenko@gmail.com">daniljchenko@gmail.com
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 20 4M6 4h14v14"/></svg>
             </a>
         </div>
-    </footer>
+        <div class="contact__links">
+            <a href="https://github.com/jodan13">GitHub</a>
+            <a href="https://t.me/JodanJS">Telegram</a>
+            <a href="tel:+79885888928">+7 988 588 89 28</a>
+            <a class="contact__top" href="#hero">Back to top
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V3m-6 6 6-6 6 6"/></svg>
+            </a>
+        </div>
+    </div>
+</footer>
 
-    <script src="js/script.js?v=waves"></script>
-    <script src="js/waves.js"></script>
-    <script src="js/slider.min.js"></script>
-    <script>
-        new simpleSlider('.simple-slider-first');
-    </script>
+<script src="js/script.js?v=profile"></script>
+<script type="module" src="js/waves.js?v=profile"></script>
+<script src="js/contact-waves.js"></script>
 </body>
-
 </html>

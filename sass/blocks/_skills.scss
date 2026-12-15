@@ -1,59 +1,56 @@
-.skills {
-    min-height: 540px;
-    padding: 93px 0 145px 0;
-    background-color: $bg-color;
+.expertise {
+    padding-block: clamp(68px, 7.5vw, 132px);
+    background: linear-gradient(135deg, #0b1626, #0a1121 55%, #101328);
 
-    &__wrapper {
-        margin-top: 93px;
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-    }
+    &__areas {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(32px, 5vw, 94px);
+        margin-top: clamp(44px, 5.1vw, 90px);
 
-    img {
-        height: 340px;
-    }
-
-    &__table {
-        width: 635px;
-    }
-
-    &__td-2 {
-        width: 445px;
-    }
-
-    td:nth-child(odd) {
-        font-weight: 600;
-    }
-
-    tr {
-        height: 90px;
-        vertical-align: top;
-
-        &:last-child {
-            height: 70px;
+        > div {
+            --signal: #83efff;
+            &:nth-child(2) { --signal: #95baff; }
+            &:nth-child(3) { --signal: #c3a4ff; }
         }
-    }
 
-    &__level-bar {
-        height: 24px;
-        background: $main-color;
-    }
+        svg {
+            display: block;
+            width: clamp(42px, 3.4vw, 60px);
+            fill: none;
+            stroke-width: 1.9;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            color: var(--signal);
+            filter: drop-shadow(0 0 12px currentColor);
+        }
 
-    &__level-bar-inner {
-        height: 24px;
-        background: $three-colors;
-    }
+        h3 {
+            margin: 28px 0 13px;
+            font-size: clamp(23px, 2.1vw, 37px);
+            font-weight: 600;
+            line-height: 1.18;
+            letter-spacing: -.035em;
+        }
 
-    .front-end-innet {
-        width: 64%;
+        p { max-width: 38ch; }
     }
+}
 
-    .ui-dev-innet {
-        width: 51%;
-    }
+@media (max-width: 850px) {
+    .expertise__areas {
+        grid-template-columns: 1fr;
+        gap: 38px;
 
-    .beck-end-innet {
-        width: 47%;
+        > div {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            gap: 10px clamp(20px, 4vw, 40px);
+        }
+
+        svg { width: clamp(30px, 6vw, 42px); grid-row: 1 / 3; }
+        h3 { margin: 0; }
+        p { max-width: 54ch; }
     }
 }

@@ -1,43 +1,31 @@
 "use strict";
 
-const anchors = document.querySelectorAll('a[href^="#"]');
+const menu = document.querySelector(".menu");
+const hamburger = document.querySelector(".hamburger");
+const navigation = hamburger.closest("nav");
 
-for (const anchor of anchors) {
-  anchor.addEventListener("click", function(e) {
-    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-
-    const fragment = anchor.getAttribute("href");
-    if (!fragment || fragment.length < 2) return;
-
-    const target = document.getElementById(fragment.slice(1));
-    if (!target) return;
-
-    e.preventDefault();
-    target.scrollIntoView({
-      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      block: "start"
-    });
-  });
+function setMenu(open) {
+  hamburger.setAttribute("aria-expanded", String(open));
+  menu.classList.toggle("menu_active", open);
 }
-window.addEventListener("DOMContentLoaded", () => {
-  const menu = document.querySelector(".menu"),
-    menuItem = document.querySelectorAll(".menu_item"),
-    hamburger = document.querySelector(".hamburger");
 
-  function setMenu(open) {
-    hamburger.setAttribute("aria-expanded", String(open));
-    menu.classList.toggle("menu_active", open);
+function closeMenu() {
+  if (menu.classList.contains("menu_active")) setMenu(false);
+}
+
+// Native anchors keep keyboard focus, URL fragments and Back navigation in sync.
+hamburger.addEventListener("click", () => setMenu(!menu.classList.contains("menu_active")));
+menu.addEventListener("click", closeMenu);
+navigation.addEventListener("focusout", event => {
+  if (event.relatedTarget && !navigation.contains(event.relatedTarget)) closeMenu();
+});
+document.addEventListener("click", event => {
+  if (!navigation.contains(event.target)) closeMenu();
+});
+window.addEventListener("scroll", closeMenu, { passive: true });
+window.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.classList.contains("menu_active")) {
+    closeMenu();
+    hamburger.focus();
   }
-
-  hamburger.addEventListener("click", () => setMenu(!menu.classList.contains("menu_active")));
-  menuItem.forEach(item => item.addEventListener("click", () => setMenu(false)));
-  window.addEventListener("scroll", () => {
-    if (menu.classList.contains("menu_active")) setMenu(false);
-  }, { passive: true });
-  window.addEventListener("keydown", event => {
-    if (event.key === "Escape" && menu.classList.contains("menu_active")) {
-      setMenu(false);
-      hamburger.focus();
-    }
-  });
 });

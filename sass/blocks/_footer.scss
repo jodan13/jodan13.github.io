@@ -1,25 +1,89 @@
 .contact {
-    min-height: 528px;
-    padding: 93px 0 188px 0;
-    background-color: $bg-color;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse 36% 76% at 85% 49%, #39267770, transparent),
+        radial-gradient(ellipse 37% 58% at 65% 60%, #0d4d894d, transparent),
+        #0b1424;
 
-    &__wrapper {
-        display: flex;
-        flex-wrap: wrap;
-        margin-top: 50px;
+    a {
+        display: inline-flex;
+        gap: .63em;
+        align-items: center;
+        min-height: 44px;
+        color: inherit;
+        text-decoration: none;
 
-        .portfolio-link,
-        .social-network,
-        .email-phone {
-            width: 33%;
-        }
-
-        div {
-            a {
-                display: block;
-                color: $text-color;
-            }
-        }
+        &:hover { color: $ice; }
+        &:focus-visible { outline: 2px solid $ice; outline-offset: 4px; }
     }
 
+    svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.6;
+        width: 1.12em;
+    }
+
+    &__intro {
+        padding-block: clamp(68px, 7.8vw, 142px);
+        position: relative;
+
+        h2 { font-size: clamp(54px, 7vw, 115px); }
+        p { max-width: 36ch; margin: 22px 0; font-size: clamp(17px, 1.46vw, 24px); }
+    }
+
+    .contact__email {
+        font-size: clamp(17px, 2.2vw, 36px);
+        font-weight: 600;
+        letter-spacing: -.028em;
+        color: $ice;
+        &:hover { color: white; }
+    }
+
+    .contact__stream {
+        position: absolute;
+        top: 50%;
+        left: 40%;
+        transform: translateY(-50%);
+        z-index: -1;
+        width: 73%;
+        stroke-width: 1;
+        stroke: url(#spectrum);
+        pointer-events: none;
+    }
+
+    &__links {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px clamp(20px, 3vw, 48px);
+        padding-block: clamp(21px, 2.2vw, 36px);
+        border-top: 1px solid #a3bfe339;
+        color: #d8e5f6;
+        font-size: clamp(14px, 1.15vw, 18px);
+    }
+
+    &__top { margin-left: auto; }
+}
+
+@media (max-width: 850px) {
+    .contact .contact__stream { left: 55%; width: 100%; opacity: .6; }
+}
+
+@media (max-width: 600px) {
+    .contact {
+        &__intro { padding-bottom: 100px; }
+        .contact__stream {
+            width: 135%;
+            left: -8%;
+            top: auto;
+            bottom: 0;
+            transform: translateY(18%);
+        }
+
+        &__links { display: grid; grid-template-columns: auto auto; }
+        &__links a:nth-child(even) { justify-self: end; }
+    }
 }

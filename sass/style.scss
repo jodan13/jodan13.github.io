@@ -1,26 +1,49 @@
 @import 'libs/bootstrap-reboot.min';
 @import 'libs/font';
 
-@import 'base/variables';
+@import 'blocks/hero';
 
-
-* {
+body {
+    color: #f5f8ff;
+    background: $hero-ink;
     font-family: 'Libre Franklin', sans-serif;
 }
 
-.container {
-    max-width: 1177px;
-    margin: 0 auto;
-    padding-right: 34px;
-    padding-left: 33px;
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
 }
 
-@import 'blocks/hero';
-@import 'blocks/titles';
-@import 'blocks/about';
-@import 'blocks/portfolio';
+.container {
+    width: 100%;
+    max-width: 1760px;
+    margin: 0 auto;
+    padding-inline: min(5.5%, 100px);
+}
+
+.expertise, .about, .contact {
+    h2 {
+        margin: 0;
+        font-size: clamp(42px, 5.2vw, 88px);
+        font-weight: 600;
+        line-height: 1.09;
+        letter-spacing: -.051em;
+
+        span { color: $ice; }
+    }
+
+    p {
+        margin: 0;
+        font-size: clamp(16px, 1.27vw, 21px);
+        letter-spacing: -.01em;
+        line-height: 1.65;
+        color: #bccbe1;
+    }
+}
+
+@media (max-width: 800px) {
+    .container { padding-inline: 6%; }
+}
+
 @import 'blocks/skills';
+@import 'blocks/about';
 @import 'blocks/footer';
-@import 'blocks/pageup';
-@import 'blocks/slider';
-@import 'base/media'

@@ -7,7 +7,7 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Evgeny Danilchenko | Senior Software Engineer</title>
     <meta name="description" content="Evgeny Danilchenko builds React and TypeScript applications, dashboards, and business automation. Explore selected work and software development services.">
-    <link rel="stylesheet" href="css/style.min.css">
+    <link rel="stylesheet" href="css/style.min.css?v=waves">
 </head>
 
 <body>
@@ -16,7 +16,7 @@
         <div class="container">
             <header class="header">
 
-                <a href="#hero" class="header__logo">Jodan</a>
+                <a href="#hero" class="header__logo">Jodan<span>.</span></a>
                 <nav>
 
 
@@ -28,27 +28,57 @@
                         <li class="menu_item"><a href="#contact" class="menu_link">Contact</a></li>
                     </ul>
 
-                    <div class="hamburger">
+                    <button class="hamburger" type="button" aria-controls="menu" aria-expanded="false" aria-label="Menu">
                         <span></span>
                         <span></span>
                         <span></span>
-                    </div>
+                    </button>
                 </nav>
 
 
             </header>
             <div class="hero__wrapper">
-                <h1 class="hero__header">Hi, It’s Evgeny Danilchenko</h1>
-                <h2 class="hero__subheader">Senior Software Engineer (React, TypeScript)</h2>
-                <p class="hero__subheader">I build with AI agents, while owning the review, testing, and delivery.</p>
-
-                <div class="hero__link">
-                    <a href="#portfolio">Latest works</a>
-                    <br>
-                    <a href="https://веб-разработчик.рус/">Software development services</a>
+                <div class="hero__intro">
+                    <h1 class="hero__header"><span>Hi, it’s</span> Evgeny<br>Danilchenko</h1>
+                    <h2 class="hero__subheader">Senior Software Engineer <span>(React, TypeScript)</span></h2>
+                    <p>I build with AI agents, while owning the review, testing, and delivery.</p>
+                    <div class="hero__link">
+                        <a href="#portfolio">Latest works
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v15m-6-6 6 6 6-6"/></svg>
+                        </a>
+                        <a href="https://веб-разработчик.рус/">Software development services
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="panels" aria-hidden="true">
+                    <div class="panel panel--react">
+                        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3">
+                            <circle cx="50" cy="50" r="7" fill="currentColor"/>
+                            <ellipse cx="50" cy="50" rx="46" ry="17"/>
+                            <ellipse cx="50" cy="50" rx="46" ry="17" transform="rotate(60 50 50)"/>
+                            <ellipse cx="50" cy="50" rx="46" ry="17" transform="rotate(120 50 50)"/>
+                        </svg>
+                    </div>
+                    <div class="panel panel--ts">
+                        <svg viewBox="0 0 100 100" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 10h80v80H10zM25 44v7h11v30h8V51h11v-7zm55 3c-4-3-8-4-12-4-7 0-12 4-12 11 0 12 18 11 18 17 0 5-10 5-17 0v8c10 5 25 3 25-9 0-12-18-11-18-17 0-4 9-4 16 1z"/>
+                        </svg>
+                    </div>
+                    <div class="panel panel--code">
+                        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M28 32 8 50l20 18m44-36 20 18-20 18M59 21 41 79"/>
+                        </svg>
+                    </div>
                 </div>
             </div>
         </div>
+        <canvas class="hero__waves" aria-hidden="true"></canvas>
+        <button type="button" class="hero__motion" aria-label="Pause animation" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4 2h3v12H4zm5 0h3v12H9z"/>
+            </svg>
+        </button>
     </section>
     <section class="about" id="about">
         <div class="container">
@@ -188,7 +218,8 @@
         </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script src="js/script.js?v=waves"></script>
+    <script src="js/waves.js"></script>
     <script src="js/slider.min.js"></script>
     <script>
         new simpleSlider('.simple-slider-first');

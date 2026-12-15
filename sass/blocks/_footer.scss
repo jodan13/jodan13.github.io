@@ -82,8 +82,5 @@
             bottom: 0;
             transform: translateY(18%);
         }
-
-        &__links { display: grid; grid-template-columns: auto auto; }
-        &__links a:nth-child(even) { justify-self: end; }
     }
 }
